@@ -9,10 +9,10 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4</p>
+    <p>Documentation for 2.4.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html" aria-current="page">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html" aria-current="page">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Server console</h1>
 <p>The audit console is the dashboard served by DataGuard Server. Sign in with a console user. The header shows the account menu and the color theme. The theme button offers System, Light, and Dark. The choice is remembered in the browser. Navigation hides pages the signed-in role cannot open.</p>
@@ -24,7 +24,7 @@
 <h3>Overview</h3>
 <p>Fleet counts for endpoints, online and offline PCs, backlog, and open alerts. Charts use the loaded file records. File contents are not stored. A count opens the matching list. A recent row opens that file or deletion.</p>
 <h3>Deletions</h3>
-<p>Files that left a watch folder. The row can also show the process and user when that detail was reported. Open a row for the detail pane. Filter by date and export CSV.</p>
+<p>Files that left a watch folder. A Server-managed agent reports a removal when the file-system watcher finds a queued path gone, and again from Sysmon event 26 when that log is present. The row can also show the process and user when Sysmon reported that detail. Open a row for the detail pane. Filter by date and export CSV. See <a href="client-install.html">Client install</a>.</p>
 <h3>Alerts</h3>
 <p>A completed scan opens an alert when the file is Confidential or Restricted. SecurityAnalyst and higher can close or reopen an alert. Viewer can read the list. Open a row for the detail pane.</p>
 <h3>Deletion bursts</h3>

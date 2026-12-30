@@ -9,10 +9,10 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4</p>
+    <p>Documentation for 2.4.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html" aria-current="page">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html" aria-current="page">Runbook</a></nav>
     <main>
       <h1>DataGuard runbook</h1>
 <p>Operator guides for install, certificates, proxies, enrollment, heartbeat, and the console are in this <code>docs/</code> folder and on the documentation site. This runbook keeps the operational steps that sit beside those guides.</p>
@@ -31,7 +31,7 @@
 </ol>
 <p>The Endpoints page can also create a device key for a hostname. That key is shown once. The client setup path is the one that stores the key with DPAPI.</p>
 <h2>Endpoint enrollment</h2>
-<p>Run the NSIS <code>DataGuardSetup.exe</code> as Administrator. It copies the native client into <code>C:\ProgramData\DataGuard</code>. Open DataGuard to finish setup. A server-managed PC needs the server URL and a one-time enrollment token from the Provision page. Setup does not ask for watch folders. Add folders after install. If no watch folder is set, the agent does not scan. The client stores the device key with DPAPI for the user who finishes setup. The logon scheduled task has to run as that same user.</p>
+<p>Run the NSIS <code>DataGuardSetup.exe</code> as Administrator. It copies the native client into <code>C:\ProgramData\DataGuard</code>. Open DataGuard to finish setup. Choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>. A Server-managed PC needs the server URL and a one-time enrollment token from the Provision page. Setup does not ask for watch folders. Add folders after install. If no watch folder is set, the agent does not scan. The client stores the device key with DPAPI for the user who finishes setup. The logon scheduled task <code>DataGuard Agent</code> has to run as that same user.</p>
 <p>For an unattended install, run the same installer as Administrator:</p>
 <pre><code>.\DataGuardSetup.exe /S /MODE=server /URL=https://dataguard.example /TOKEN=dge_enrollment_token</code></pre>
 <p>Add <code>/FINGERPRINT=</code> with the server SHA-256 fingerprint when Windows does not already trust the certificate. Use <code>/MODE=airgap</code> for an air-gapped PC. The command does not take a watch folder.</p>
@@ -40,6 +40,7 @@
 <p>Drafts and the Policy Evaluation Lab do not change endpoint tags. Publish is limited to PolicyAdmin and PlatformAdmin. Publishing retires the previous published policy and keeps it for rollback. A running agent loads the published policy the next time it starts. A partial scan keeps the last known classification on the file and reports Unknown for the failed attempt.</p>
 <p>The published policy field <code>heartbeatSeconds</code> is the server-managed heartbeat interval. The default is 10 seconds. Server-managed agents download that value with the assigned policy. An air-gapped PC uses 10 seconds unless its local <code>policy.json</code> sets <code>heartbeatSeconds</code>. A running agent reads the interval at start. Publish a new policy and restart the agent to apply a change.</p>
 <h2>Updates</h2>
+<p>Day-to-day update steps for Compose, Docker, a source checkout, and the Windows installer are in <a href="update.html">How to update</a>. Native signed-update install is not included in this client. The signed-package steps below store a release. They do not install it on the PC.</p>
 <ol>
 <li>Generate an RSA key on a build machine. Distribute only <code>public.xml</code> to endpoints and to the server trust-anchor setting.</li>
 <li>Zip the agent bundle. Reject paths that contain <code>..</code>.</li>

@@ -9,25 +9,26 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4</p>
+    <p>Documentation for 2.4.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html" aria-current="page">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html" aria-current="page">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Administrator guide</h1>
-<p>This guide is for the person who runs DataGuard Server and the audit console. The product version on this documentation set is 2.4.</p>
+<p>This guide is for the person who runs DataGuard Server and the audit console. The product version on this documentation set is 2.4.0.</p>
 <h2>What you run</h2>
 <ul>
 <li><strong>DataGuard Server</strong> is one process or one container. It serves the dashboard, the authenticated API, and Presidio. Presidio has no public port of its own. State is SQLite. In the container the database is <code>/data/dlp.db</code>. Signed update packages live under <code>/data/updates/</code>.</li>
-<li><strong>DataGuard client</strong> is a native Windows application on each PC. Server-managed mode sends extracted text to the server. Air-gapped mode classifies on the PC with a local worker and no listening port. PowerShell remains for the PSWriteOffice reader.</li>
+<li><strong>DataGuard client</strong> is a native Windows application on each PC. <strong>Server-managed</strong> mode sends extracted text to the server. <strong>Air-gapped</strong> mode classifies on the PC with a local worker and no listening port. PowerShell remains for the PSWriteOffice reader. The default install folder is <code>C:\ProgramData\DataGuard</code>. The background agent is the scheduled task <code>DataGuard Agent</code>.</li>
 </ul>
 <p>Office and PDF text is extracted on the endpoint. The server classifies the extracted text and does not store that text.</p>
 <h2>Start with Docker</h2>
 <p>On the server host:</p>
-<pre><code>docker compose up --build</code></pre>
+<pre><code>docker compose up -d</code></pre>
 <p>Compose publishes host port 443 to container port 8443. The image listens on 8443. On first HTTPS start the server creates a self-signed certificate for <code>localhost</code> and <code>127.0.0.1</code> when <code>/data/tls/cert.pem</code> and <code>/data/tls/key.pem</code> are missing.</p>
 <p>Open the console at <code>https://&lt;server-name&gt;/</code> after the certificate name matches that host. For a first look on the same machine, the generated certificate is for localhost.</p>
 <p>Pushes to <code>main</code> publish <code>scout249/dataguard</code> with the product version tag. The Compose file on this release pins <code>scout249/dataguard:2.4.0</code>.</p>
+<p>Docker, a published image, and a source checkout are in <a href="install.html">How to install</a>.</p>
 <h2>Start from a source checkout</h2>
 <p>Use this only for a local check. <code>DATAGUARD_DEV_HTTP=1</code> is refused unless the bind address is loopback.</p>
 <pre><code>$env:PYTHONPATH = &quot;C:\dataguard\src;C:\dataguard\server&quot;
@@ -55,7 +56,7 @@ python -m dataguard_server</code></pre>
 <li>Confirm Health shows SQLite integrity <code>ok</code>.</li>
 <li>Review the Baseline policy on Policies. Copy it to a draft if you need to change rules or the heartbeat interval, then publish.</li>
 <li>Create a one-time enrollment token on Provision for each server-managed PC. See <a href="enrollment.html">Enrollment and device key</a>.</li>
-<li>Install each PC with <a href="client-install.html">Client install</a>, then add watch folders.</li>
+<li>Install each PC with <a href="client-install.html">Client install</a>, then add watch folders. Choose Server-managed or Air-gapped during setup.</li>
 <li>Replace the self-signed certificate with a CA certificate before PCs leave the lab. See <a href="certificates.html">Certificates</a>.</li>
 </ol>
 <p>Use HTTPS for any server that endpoints reach across a network. Lab HTTP is described in <a href="network.html">Lab HTTP and proxies</a>.</p>
@@ -75,7 +76,9 @@ python -m dataguard_server</code></pre>
 <ul>
 <li>Console pages: <a href="console.html">Server console</a></li>
 <li>Certificates: <a href="certificates.html">Certificates</a></li>
-<li>Backup and updates: <a href="runbook.html">Runbook</a></li>
+<li>Install: <a href="install.html">How to install</a></li>
+<li>Updates: <a href="update.html">How to update</a></li>
+<li>Backup and product limits: <a href="runbook.html">Runbook</a></li>
 </ul>
       <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
     </main>

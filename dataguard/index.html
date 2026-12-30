@@ -9,18 +9,20 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4</p>
+    <p>Documentation for 2.4.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html" aria-current="page">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html" aria-current="page">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>DataGuard documentation</h1>
 <p>DataGuard classifies files and records the result. It does not stop copies, uploads, or transfers.</p>
-<p>These guides match DataGuard 2.4. The same text is in the repository <code>docs/</code> folder when this site is unavailable.</p>
+<p>These guides match DataGuard 2.4.0. The same text is in the repository <code>docs/</code> folder when this site is unavailable.</p>
 <h2>Guides</h2>
 <ul>
+<li><a href="install.html">How to install</a> — Docker Compose, Docker, a source checkout, and the Windows client</li>
+<li><a href="update.html">How to update</a> — keep the data volume and the client folder, then recreate or reinstall</li>
 <li><a href="administrator.html">Administrator guide</a> — start the server, sign in, and run the console</li>
-<li><a href="client-install.html">Client install</a> — interactive setup and unattended install</li>
+<li><a href="client-install.html">Client install</a> — Server-managed and Air-gapped setup, the scheduled task, and deletion monitoring</li>
 <li><a href="certificates.html">Certificates</a> — the two PEM files <code>cert.pem</code> and <code>key.pem</code></li>
 <li><a href="network.html">Lab HTTP and proxies</a> — closed-lab HTTP, trusted proxies, and Cloudflare Tunnel</li>
 <li><a href="enrollment.html">Enrollment and device key</a> — one-time token, DPAPI storage, revoke, and rotate</li>
@@ -30,11 +32,12 @@
 </ul>
 <h2>Short start</h2>
 <ol>
-<li>Start the server with Docker Compose, or with <code>python -m dataguard_server</code> on loopback HTTP for a local check.</li>
+<li>Start the server with <a href="install.html">How to install</a>.</li>
 <li>Sign in to the console and change the bootstrap password.</li>
 <li>Download <code>DataGuardSetup-&lt;version&gt;.exe</code> from the GitHub Release and check it against the SHA-256 file.</li>
-<li>Run the installer as Administrator. Open DataGuard and finish setup. A server-managed PC needs the server URL and a one-time enrollment token from the Provision page.</li>
+<li>Run the installer as Administrator. The default folder is <code>C:\ProgramData\DataGuard</code>. Open DataGuard, choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>, and finish setup. A Server-managed PC needs the server URL and a one-time enrollment token from the Provision page.</li>
 <li>Add watch folders in the client. The agent does not scan until a folder is set.</li>
+<li>The background process is the scheduled task <code>DataGuard Agent</code>.</li>
 </ol>
 <p>Install and start commands are also in <code>README.md</code>.</p>
       <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to update · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4.0</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html" aria-current="page">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>How to update</h1>
+<p>These steps update DataGuard. The current product version on <code>main</code> is 2.4.0. Keep the server data volume and the client folder <code>C:\ProgramData\DataGuard</code> so the database, certificates, and enrolled PCs stay in place.</p>
+<p>A push to <code>main</code> publishes a new Docker image and <code>DataGuardSetup-&lt;version&gt;.exe</code>. Wait until those artifacts exist for the version you are installing.</p>
+<h2>Docker Compose</h2>
+<p>From the directory that holds <code>docker-compose.yml</code>, back up first. PlatformAdmin can use <strong>Back up database</strong> on Health, or <code>POST /api/v1/system/backup</code>. The backup file is written under <code>/data/backups/</code>.</p>
+<p>Then pull or rebuild and recreate the container. The <code>dataguard-data</code> volume stays mounted at <code>/data</code>.</p>
+<pre><code>docker compose pull
+docker compose up -d --force-recreate</code></pre>
+<p>If you build from a checkout:</p>
+<pre><code>docker compose up --build -d --force-recreate</code></pre>
+<p>Open the console and confirm Health still shows SQLite integrity <code>ok</code>.</p>
+<h2>Docker</h2>
+<p>Re-pull the image and create another container with the same volume.</p>
+<pre><code>docker pull scout249/dataguard:&lt;version&gt;
+docker stop dataguard
+docker rm dataguard
+docker run -d --restart unless-stopped --name dataguard -p 443:8443 -v dataguard-data:/data -e DATAGUARD_TLS_HOSTS=localhost scout249/dataguard:&lt;version&gt;</code></pre>
+<p>If you changed the port, host name, or data folder, use those same values on the new <code>docker run</code> command. Removing the container does not remove the named volume.</p>
+<h2>Source checkout</h2>
+<p>Stop the local server process. Update the checkout, then start the server again with the same <code>DATAGUARD_DATA_DIR</code>.</p>
+<pre><code>cd C:\dataguard
+git fetch --all --tags
+git checkout &lt;version&gt; --force
+$env:PYTHONPATH = &quot;C:\dataguard\src;C:\dataguard\server&quot;
+python -m dataguard_server</code></pre>
+<p>Keep the data directory. A new empty directory starts a new database.</p>
+<h2>Windows client</h2>
+<ol>
+<li>Download <code>DataGuardSetup-&lt;version&gt;.exe</code> and the SHA-256 file for that version.</li>
+<li>Check the hash:</li>
+</ol>
+<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-&lt;version&gt;.exe -Algorithm SHA256</code></pre>
+<ol>
+<li>On the PC, open DataGuard and choose <strong>Stop agent</strong>, or sign out so <code>DataGuard.exe</code> is not running.</li>
+<li>Run the new installer as Administrator. The default folder is still <code>C:\ProgramData\DataGuard</code>. The installer replaces <code>DataGuard.exe</code> and unpacks the runtime again.</li>
+<li>Open DataGuard. If <code>Data\agent.json</code> already exists, setup is already finished and the existing mode, server URL, and watch folders stay in place.</li>
+<li>Choose <strong>Start agent</strong>, or sign in so the scheduled task <code>DataGuard Agent</code> starts <code>DataGuard.exe --agent</code> at logon.</li>
+</ol>
+<p>The installer does not remove <code>Data\agent.json</code>, <code>Data\credential.bin</code>, or <code>Data\policy.json</code>. An enrolled Server-managed PC stays enrolled. An Air-gapped PC keeps its local policy until you import a new <code>policy.json</code>.</p>
+<p>Unattended update on a PC that is already set up:</p>
+<pre><code>.\DataGuardSetup.exe /S</code></pre>
+<p><code>/MODE=</code>, <code>/URL=</code>, and <code>/TOKEN=</code> are for a first setup. If <code>Data\agent.json</code> already exists, silent setup leaves that configuration in place.</p>
+<p>Native signed-update install is not included in this client. The Update releases page can hold signed packages, and the agent does not install them.</p>
+<h2>After the update</h2>
+<ol>
+<li>Confirm the console Health page shows the product version you installed.</li>
+<li>Confirm each Server-managed PC appears online after the agent starts.</li>
+<li>Restart the agent after a watch-folder or policy change. A running agent keeps the policy it loaded at start.</li>
+</ol>
+<h2>Signed agent packages</h2>
+<p>The runbook still describes how to sign and upload an agent zip. That path is for release storage. Installing a new Windows client today means running the new <code>DataGuardSetup.exe</code>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>
