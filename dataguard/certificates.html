@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificates · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html" aria-current="page">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>Certificates</h1>
+<p>The server loads two PEM files. The dashboard has no certificate screen and does not create a signing request.</p>
+<table><tr><th>File</th><th>Contents</th></tr><tr><td><code>/data/tls/cert.pem</code></td><td>The server certificate, followed by any intermediate certificates</td></tr><tr><td><code>/data/tls/key.pem</code></td><td>The matching private key, with no password</td></tr></table>
+<p>The container health check opens <code>https://127.0.0.1:8443/healthz</code> and does not require that local address to be on the certificate. Endpoints and browsers do check the name on the certificate against the URL they use.</p>
+<h2>Self-signed certificate on first start</h2>
+<p>When HTTPS starts and either PEM file is missing, the server creates a 3072-bit self-signed certificate and writes both files. The names on that certificate are <code>localhost</code>, <code>127.0.0.1</code>, and any host listed in <code>DATAGUARD_TLS_HOSTS</code>.</p>
+<p>Windows does not trust that certificate until an administrator confirms the fingerprint during client setup. Compare the SHA-256 value shown by the installer with the value on the server before confirming.</p>
+<p>Read the fingerprint from the container:</p>
+<pre><code>docker compose exec dataguard python -c &quot;import hashlib,ssl; print(hashlib.sha256(ssl.PEM_cert_to_DER_cert(open(&#x27;/data/tls/cert.pem&#x27;).read())).hexdigest())&quot;</code></pre>
+<h2>Certificate from a public CA</h2>
+<p>Buy or issue the certificate for the DNS name that clients will type. Create the key and request on the server host. The key must have no password.</p>
+<pre><code>openssl req -new -newkey rsa:3072 -nodes -keyout key.pem -out dataguard.csr -subj &quot;/CN=dataguard.example.com&quot; -addext &quot;subjectAltName=DNS:dataguard.example.com&quot;</code></pre>
+<p>Submit <code>dataguard.csr</code> to the CA. Put the issued certificate first and the CA bundle after it in <code>cert.pem</code>. Keep the private key in <code>key.pem</code>.</p>
+<p>Copy both files into the running container and restart:</p>
+<pre><code>docker compose cp .\cert.pem dataguard:/data/tls/cert.pem
+docker compose cp .\key.pem dataguard:/data/tls/key.pem
+docker compose restart dataguard</code></pre>
+<p>The name on the certificate must match the server URL typed into the client. After the restart, open <code>https://dataguard.example.com/healthz</code> from a PC that will run the agent and confirm the browser trusts the certificate.</p>
+<h2>Replace or renew</h2>
+<p>Write the new <code>cert.pem</code> and <code>key.pem</code> over the files in the data volume, then restart the container. The server reads those two files at start. It does not reload them while it is running.</p>
+<p>If endpoints already imported an older self-signed certificate, confirm the new fingerprint during setup or import the new certificate on those PCs before they connect.</p>
+<h2>What the client checks</h2>
+<p>The client uses the Windows trust store. For an <code>https://</code> URL, setup first checks whether Windows already trusts the server. If it does not, interactive setup shows the fingerprint. Unattended setup requires <code>/FINGERPRINT=</code>. After the fingerprint matches, the client adds the certificate to the local machine Root store and enrolls.</p>
+<p>Lab HTTP and development HTTP skip these files. See <a href="network.html">Lab HTTP and proxies</a>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

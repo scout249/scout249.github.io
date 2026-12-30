@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab HTTP and proxies · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html" aria-current="page">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>Lab HTTP and proxies</h1>
+<p>The container default is HTTPS. Two settings serve plain HTTP instead. On plain HTTP, DataGuard trusts <code>X-Forwarded-Proto</code> only from a proxy listed in <code>DATAGUARD_TRUSTED_PROXIES</code>.</p>
+<h2>Development HTTP</h2>
+<p><code>DATAGUARD_DEV_HTTP=1</code> serves plain HTTP. The server refuses to start with that setting unless <code>DATAGUARD_BIND</code> is <code>127.0.0.1</code>, <code>localhost</code>, or <code>::1</code>.</p>
+<p>Use this only for a check on the same machine.</p>
+<h2>Lab HTTP</h2>
+<p><code>DATAGUARD_LAB_HTTP=1</code> serves plain HTTP on the configured bind address. Use it only on a closed lab network, or as the origin behind a tunnel that is the only path to the container.</p>
+<p>Device keys, enrollment tokens, and extracted text are unencrypted on a direct lab HTTP connection. A server-managed client accepts a server URL that starts with <code>http://</code> for this lab mode.</p>
+<p>Lab HTTP stays HTTP when the forwarded header is missing or <code>http</code>. HTTPS is not forced on those requests.</p>
+<h2>Trusted proxies</h2>
+<p>A TLS connection to DataGuard is HTTPS. On plain HTTP, the request is treated as HTTPS only when both of these are true:</p>
+<ul>
+<li>The TCP peer is a trusted proxy.</li>
+<li>That proxy sent <code>X-Forwarded-Proto: https</code>.</li>
+</ul>
+<p>Then the dashboard session cookie is marked <code>Secure</code>. A direct caller cannot make the request HTTPS by sending the header.</p>
+<table><tr><th><code>DATAGUARD_TRUSTED_PROXIES</code></th><th>Effect</th></tr><tr><td>Unset, empty, <code>none</code>, <code>off</code>, or <code>0</code></td><td>Ignore <code>X-Forwarded-Proto</code>.</td></tr><tr><td><code>local</code></td><td>Trust loopback, private, and other non-global peer addresses.</td></tr><tr><td><code>all</code></td><td>Trust every peer. Use only on an isolated network.</td></tr><tr><td>IP addresses or CIDR ranges, separated by commas</td><td>Trust only those proxies.</td></tr></table>
+<p>An invalid address stops the server at start.</p>
+<h2>Cloudflare Tunnel</h2>
+<p>Point the tunnel at the container. Cloudflare terminates the visitor TLS session, and <code>cloudflared</code> connects to DataGuard. Set <code>DATAGUARD_TRUSTED_PROXIES</code> so only that connector can declare the original scheme.</p>
+<p>If <code>cloudflared</code> runs on the same host or the same Docker network, and the container port is not reachable from other machines:</p>
+<pre><code>environment:
+  DATAGUARD_LAB_HTTP: &quot;1&quot;
+  DATAGUARD_TRUSTED_PROXIES: local</code></pre>
+<p>Use lab HTTP when the tunnel origin is <code>http://</code>. Cloudflare still serves the public hostname as HTTPS and sends <code>X-Forwarded-Proto: https</code>. DataGuard then treats that request as HTTPS and sets <code>Secure</code> on the session cookie. A direct lab caller that omits the header, or sends <code>http</code>, stays on HTTP.</p>
+<p>If other machines can reach the published port, do not use <code>local</code>. Set the connector address, for example <code>DATAGUARD_TRUSTED_PROXIES=172.18.0.4</code>.</p>
+<p>If the tunnel origin is already <code>https://</code> to the container, the TLS socket is HTTPS even without the header. The trusted-proxy setting is still required before DataGuard honors <code>X-Forwarded-Proto</code>.</p>
+<p>The Windows client checks the certificate presented at the URL typed during setup. For a Cloudflare hostname, Windows must trust the certificate Cloudflare presents for that name.</p>
+<p>Rate limits still count the TCP address of the caller. Behind a tunnel, that address is the connector, not the endpoint.</p>
+<h2>HTTPS remains the direct default</h2>
+<p>When both HTTP settings are off, the server loads <code>/data/tls/cert.pem</code> and <code>/data/tls/key.pem</code>. Compose maps host port 443 to container port 8443. Clients use <code>https://</code> and the certificate name. See <a href="certificates.html">Certificates</a>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

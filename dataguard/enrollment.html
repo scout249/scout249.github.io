@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrollment and device key · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html" aria-current="page">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>Enrollment and device key</h1>
+<p>A server-managed PC enrolls once and then calls the server with a device key. An air-gapped PC is not enrolled.</p>
+<h2>One-time enrollment token</h2>
+<p>A PlatformAdmin opens <strong>Provision</strong> and chooses <strong>Create enrollment token</strong>. The console shows a token that starts with <code>dge_</code>, and the server URL to copy. Copy the token then. The console does not show it again.</p>
+<p>The server stores only a SHA-256 hash of the token. The token works once. After a PC enrolls with it, a second PC cannot use the same token. The token stays usable until a PC consumes it. Create a token when you are ready to install that PC. The Provision page shows the server URL to copy into setup.</p>
+<p>A published policy must exist before a token can be created. First start publishes the Baseline policy.</p>
+<p>Enrollment attempts are rate-limited per caller address.</p>
+<h2>What setup does with the token</h2>
+<p>The administrator enters the token in the DataGuard window, or passes it as <code>/TOKEN=</code> to an unattended install, together with the server URL. The client posts the token and the Windows hostname to <code>/api/v1/enroll</code>. The server creates the endpoint record and returns a device key that starts with <code>dgk_</code>. The key is returned to the client once. The console does not display that key.</p>
+<p>The client protects the key with Windows DPAPI for the current user. The protected key is <code>C:\ProgramData\DataGuard\Data\credential.bin</code>.</p>
+<p>The server stores an HMAC verifier of the device key. It does not store the key itself.</p>
+<h2>The Windows user matters</h2>
+<p>DPAPI protection uses the Windows user who finishes setup. The scheduled task <code>DataGuard Agent</code> starts <code>DataGuard.exe --agent</code> at logon. If a different user starts the agent, the device key cannot be read and the PC cannot call the server.</p>
+<p>Finish setup while signed in as the user who will stay signed in on that PC. The installer itself runs as Administrator.</p>
+<h2>After enrollment</h2>
+<p>The agent sends <code>Authorization: Bearer</code> with the device key. It downloads the assigned policy, reports a heartbeat, and sends classification events. The server updates last-seen when the device calls.</p>
+<p>On <strong>Endpoints</strong>, a PlatformAdmin can:</p>
+<ul>
+<li>Change watch folders, extensions, exclusions, maximum file size, channel, and deletion reporting. The agent applies those settings the next time it starts.</li>
+<li><strong>Rotate key</strong>. The previous key stops working immediately. The new key is shown once. The agent on that PC still holds the old key until Enrollment enrolls the PC again with a new token, which stores a fresh key with DPAPI for the agent user.</li>
+<li><strong>Remove</strong>. The key is revoked. Later calls with that key are refused. Past scans stay in the console.</li>
+</ul>
+<h2>Create a device key on Endpoints</h2>
+<p><strong>Endpoints</strong> also has <strong>Enroll endpoint</strong>. A PlatformAdmin enters a hostname and creates a device key for a server-managed record. That key is shown once in the console. This path does not run client setup. The supported path for a new PC is the Provision token and DataGuard setup, which stores the key with DPAPI.</p>
+<p>Use the Endpoints form when you already have a way to place the key on the PC for the agent user. The installer path is the one setup automates.</p>
+<h2>Hostname</h2>
+<p>Enrollment from the installer sends the Windows hostname. The server accepts a hostname of 1 to 64 characters and rejects <code>\ / : * ? &quot; &lt; &gt; |</code>. The Endpoints form accepts letters, digits, dots, underscores, and hyphens.</p>
+<h2>Air-gapped PCs</h2>
+<p>Choose Air-gapped during setup, or pass <code>/MODE=airgap</code>. No token is used. The PC does not receive a device key and does not send a heartbeat.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

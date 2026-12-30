@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html" aria-current="page">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>DataGuard documentation</h1>
+<p>DataGuard classifies files and records the result. It does not stop copies, uploads, or transfers.</p>
+<p>These guides match DataGuard 2.4. The same text is in the repository <code>docs/</code> folder when this site is unavailable.</p>
+<h2>Guides</h2>
+<ul>
+<li><a href="administrator.html">Administrator guide</a> — start the server, sign in, and run the console</li>
+<li><a href="client-install.html">Client install</a> — interactive setup and unattended install</li>
+<li><a href="certificates.html">Certificates</a> — the two PEM files <code>cert.pem</code> and <code>key.pem</code></li>
+<li><a href="network.html">Lab HTTP and proxies</a> — closed-lab HTTP, trusted proxies, and Cloudflare Tunnel</li>
+<li><a href="enrollment.html">Enrollment and device key</a> — one-time token, DPAPI storage, revoke, and rotate</li>
+<li><a href="heartbeat.html">Heartbeat</a> — the <code>heartbeatSeconds</code> interval</li>
+<li><a href="console.html">Server console</a> — each page in the audit console</li>
+<li><a href="runbook.html">Runbook</a> — backup, updates, and product limits</li>
+</ul>
+<h2>Short start</h2>
+<ol>
+<li>Start the server with Docker Compose, or with <code>python -m dataguard_server</code> on loopback HTTP for a local check.</li>
+<li>Sign in to the console and change the bootstrap password.</li>
+<li>Download <code>DataGuardSetup-&lt;version&gt;.exe</code> from the GitHub Release and check it against the SHA-256 file.</li>
+<li>Run the installer as Administrator. Open DataGuard and finish setup. A server-managed PC needs the server URL and a one-time enrollment token from the Provision page.</li>
+<li>Add watch folders in the client. The agent does not scan until a folder is set.</li>
+</ol>
+<p>Install and start commands are also in <code>README.md</code>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

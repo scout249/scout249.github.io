@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runbook · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html" aria-current="page">Runbook</a></nav>
+    <main>
+      <h1>DataGuard runbook</h1>
+<p>Operator guides for install, certificates, proxies, enrollment, heartbeat, and the console are in this <code>docs/</code> folder and on the documentation site. This runbook keeps the operational steps that sit beside those guides.</p>
+<h2>HTTPS behind a proxy</h2>
+<p><code>DATAGUARD_TRUSTED_PROXIES</code> decides who may set <code>X-Forwarded-Proto</code>. Unset or <code>none</code> ignores the header. <code>local</code> trusts private, loopback, and other non-global peers. <code>all</code> trusts every peer. Otherwise list the proxy IP addresses or CIDR ranges. A caller that is not a trusted proxy cannot turn an HTTP request into HTTPS by sending the header. Lab HTTP remains HTTP when the header is missing or <code>http</code>.</p>
+<p>For Cloudflare Tunnel, run <code>cloudflared</code> as the only path to the container and set <code>DATAGUARD_TRUSTED_PROXIES</code> to <code>local</code> or to the connector address. See <a href="network.html">Lab HTTP and proxies</a>.</p>
+<h2>First start</h2>
+<ol>
+<li>Start the container with a volume mounted at <code>/data</code>.</li>
+<li>Read the bootstrap password if you did not set <code>DATAGUARD_ADMIN_PASSWORD</code>:</li>
+</ol>
+<pre><code>docker exec &lt;container&gt; cat /data/bootstrap-admin.secret</code></pre>
+<ol>
+<li>Sign in, change the password, and delete that file.</li>
+<li>Create a one-time enrollment token on the Provision page. A server-managed PC uses that token during setup. The server returns the device key to the client once. The console cannot show that key later.</li>
+</ol>
+<p>The Endpoints page can also create a device key for a hostname. That key is shown once. The client setup path is the one that stores the key with DPAPI.</p>
+<h2>Endpoint enrollment</h2>
+<p>Run the NSIS <code>DataGuardSetup.exe</code> as Administrator. It copies the native client into <code>C:\ProgramData\DataGuard</code>. Open DataGuard to finish setup. A server-managed PC needs the server URL and a one-time enrollment token from the Provision page. Setup does not ask for watch folders. Add folders after install. If no watch folder is set, the agent does not scan. The client stores the device key with DPAPI for the user who finishes setup. The logon scheduled task has to run as that same user.</p>
+<p>For an unattended install, run the same installer as Administrator:</p>
+<pre><code>.\DataGuardSetup.exe /S /MODE=server /URL=https://dataguard.example /TOKEN=dge_enrollment_token</code></pre>
+<p>Add <code>/FINGERPRINT=</code> with the server SHA-256 fingerprint when Windows does not already trust the certificate. Use <code>/MODE=airgap</code> for an air-gapped PC. The command does not take a watch folder.</p>
+<p>If the certificate is self-signed, compare the SHA-256 fingerprint shown by the client with the fingerprint on the server before confirming. Leave TLS validation on. Office and PDF files are read by PSWriteOffice through <code>Read-OfficeText.ps1</code>. Text, CSV, Markdown, and log files are read directly. An air-gapped policy update is one <code>policy.json</code> imported in the client window.</p>
+<h2>Policy changes</h2>
+<p>Drafts and the Policy Evaluation Lab do not change endpoint tags. Publish is limited to PolicyAdmin and PlatformAdmin. Publishing retires the previous published policy and keeps it for rollback. A running agent loads the published policy the next time it starts. A partial scan keeps the last known classification on the file and reports Unknown for the failed attempt.</p>
+<p>The published policy field <code>heartbeatSeconds</code> is the server-managed heartbeat interval. The default is 10 seconds. Server-managed agents download that value with the assigned policy. An air-gapped PC uses 10 seconds unless its local <code>policy.json</code> sets <code>heartbeatSeconds</code>. A running agent reads the interval at start. Publish a new policy and restart the agent to apply a change.</p>
+<h2>Updates</h2>
+<ol>
+<li>Generate an RSA key on a build machine. Distribute only <code>public.xml</code> to endpoints and to the server trust-anchor setting.</li>
+<li>Zip the agent bundle. Reject paths that contain <code>..</code>.</li>
+<li>Sign the canonical <code>release.json</code> with <code>scripts/sign_release.py</code>. The manifest binds the version, channel, and SHA-256.</li>
+<li>Upload the zip and signature on Update releases, or with <code>POST /api/v1/updates/releases</code>.</li>
+<li>Pilot rollout uses the release&#x27;s rollout limit (5, then 20, then 75). Pause or withdraw stops further installs.</li>
+<li>Native signed-update install is not included in this client.</li>
+</ol>
+<h2>Backup</h2>
+<p>PlatformAdmin can use <strong>Back up database</strong> on Health, or <code>POST /api/v1/system/backup</code>. The file is written under <code>/data/backups/</code> using SQLite&#x27;s online backup API. Restoring a backup replaces <code>/data/dlp.db</code> while the container is stopped. Copying the database while the container is writing can tear the file; use that backup action.</p>
+<h2>What this product does not do</h2>
+<ul>
+<li>ADS tags can be edited by a sufficiently privileged user and disappear when a file leaves NTFS.</li>
+<li>Raw extracted text, matched secrets, API keys, and lab samples are not stored in SQLite.</li>
+<li>GLiNER weights are not in the default image.</li>
+<li>No production load test has been run. Size the host before production.</li>
+<li>OCR is off. An Office or PDF file that yields no text is a failed extraction, and the classification is Unknown.</li>
+</ul>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

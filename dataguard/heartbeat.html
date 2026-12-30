@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heartbeat · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.4</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html" aria-current="page">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>Heartbeat</h1>
+<p>A server-managed agent reports a heartbeat so the console can show that the PC is present. The interval is the policy field <code>heartbeatSeconds</code>.</p>
+<h2>Default and range</h2>
+<p>The default is 10 seconds. A published policy can set a whole number from 1 to 3600. The Policies page edits that field as <strong>Heartbeat interval (seconds)</strong> on a draft.</p>
+<p>If the field is missing, the agent uses 10 seconds. If the agent reads a value below 1, it uses 10 seconds. If it reads a value above 3600, it uses 3600.</p>
+<p>An air-gapped PC does not send a heartbeat. The client still shows the interval from the local <code>policy.json</code>, and that file uses 10 seconds unless <code>heartbeatSeconds</code> is set.</p>
+<h2>When a change takes effect</h2>
+<p>The agent reads <code>heartbeatSeconds</code> when it starts, from the policy it loaded at start. A server-managed agent downloads the assigned policy at start.</p>
+<p>Publishing a new interval updates the policy on the server. A running agent keeps the interval it loaded at start. Restart the agent on each server-managed PC to apply the new interval.</p>
+<p>The console message after Publish says endpoints receive the version the next time they start.</p>
+<h2>What the heartbeat is for</h2>
+<p>On each heartbeat the agent reports inventory, including component versions and the policy version. The Endpoints list shows last-seen from device calls, including the heartbeat.</p>
+<p>The agent sends the heartbeat when the interval elapses. A server-managed agent also checks for a requested full scan on a separate cycle. The heartbeat itself is the presence report.</p>
+<h2>Change the interval</h2>
+<ol>
+<li>On Policies, open the published policy and choose <strong>Edit a copy</strong>.</li>
+<li>Set <strong>Heartbeat interval (seconds)</strong> on the draft. PolicyAdmin or PlatformAdmin can save and publish.</li>
+<li>Publish the draft.</li>
+<li>Restart the agent on each server-managed PC.</li>
+</ol>
+<p>Shorter intervals make last-seen update sooner and increase server traffic. Longer intervals reduce traffic and delay last-seen. Stay within 1 to 3600 seconds.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>
