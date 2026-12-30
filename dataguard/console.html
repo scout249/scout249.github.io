@@ -9,7 +9,7 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html" aria-current="page">Server console</a><a href="runbook.html">Runbook</a></nav>
@@ -17,35 +17,37 @@
       <h1>Server console</h1>
 <p>The audit console is the dashboard served by DataGuard Server. Sign in with a console user. The header shows the account menu and the color theme. The theme button offers System, Light, and Dark. The choice is remembered in the browser. Navigation hides pages the signed-in role cannot open.</p>
 <p>The pages below are the help for this console. The same notes are in <code>docs/console.md</code> in the repository.</p>
+<h2>First setup</h2>
+<p>When the server has no console account, the first screen asks for a username, a password, and a repeated password. Create that account. The password is at least 12 characters. The server does not print a bootstrap password.</p>
 <h2>Sign in</h2>
-<p>Enter the user name and password. After too many failed attempts from the same caller address, sign-in is refused for a short time. A bootstrap account, and any newly created account, must choose a new password of at least 12 characters before any other page opens.</p>
-<p>Sessions last 8 hours. Open the account menu to change the password or sign out.</p>
+<p>Enter the user name and password. After too many failed attempts from the same caller address, sign-in is refused for a short time. If Two Factor Authentication is on, enter the authenticator code or a recovery code. An account created by PlatformAdmin must choose a new password of at least 12 characters before any other page opens.</p>
+<p>Sessions last 8 hours. Open the account menu to open Security or sign out.</p>
 <h2>Monitor</h2>
 <h3>Overview</h3>
-<p>Fleet counts for endpoints, online and offline PCs, backlog, and open alerts. Charts use the loaded file records. File contents are not stored. A count opens the matching list. A recent row opens that file or deletion.</p>
+<p>Fleet counts for endpoints, online and offline PCs, backlog, and open alerts. Classification totals and charts use server-side counts over all current file records, not only the latest loaded page. File contents are not stored. A count opens the matching list. A recent row opens that file or deletion.</p>
 <h3>Deletions</h3>
 <p>Files that left a watch folder. A Server-managed agent reports a removal when the file-system watcher finds a queued path gone, and again from Sysmon event 26 when that log is present. The row can also show the process and user when Sysmon reported that detail. Open a row for the detail pane. Filter by date and export CSV. See <a href="client-install.html">Client install</a>.</p>
 <h3>Alerts</h3>
-<p>A completed scan opens an alert when the file is Confidential or Restricted. SecurityAnalyst and higher can close or reopen an alert. Viewer can read the list. Open a row for the detail pane.</p>
+<p>A completed scan can open an alert when the file classification is listed in the published policy <strong>alertOn</strong> settings (default Confidential and Restricted). The server does not open a second open alert for the same endpoint path while one is already open. SecurityAnalyst and higher can close or reopen an alert. Viewer can read the list. Open a row for the detail pane.</p>
 <h3>Deletion bursts</h3>
 <p>Unusual deletion counts in a time window. PlatformAdmin can add or delete burst rules. Select a burst to see the deletions in that window.</p>
 <h3>Sensitive files</h3>
-<p>The latest classification record for each file the server knows. Contents are not stored. Filter by endpoint, classification, scan status, and date. Open a row for the detail pane. Export CSV.</p>
+<p>The latest classification record for each file the server knows. Contents are not stored. Search, date filters, facets, and paging run on the server. The toolbar shows how many records match. CSV export uses the same filter, up to 10,000 rows. Open a row for the detail pane.</p>
 <h3>Scan activity</h3>
-<p>Classification events reported by endpoints. PlatformAdmin can request a <strong>Full scan</strong> for one active endpoint. The agent has no listening port. It picks up the request on its next scan-request check and walks the watch folders again. The history list shows whether the endpoint has picked up the request.</p>
+<p>Classification events reported by endpoints use the same server-side search, filters, and paging. PlatformAdmin can request a <strong>Full scan</strong> for one active endpoint. The agent has no listening port. It picks up the request on its next scan-request check and walks the watch folders again. Scan history shows waiting, picked up, completed file counts, or failure when the endpoint reports them in the scan acknowledgement.</p>
 <h2>Manage</h2>
 <h3>Endpoints</h3>
-<p>Server-managed PCs. Search the list, then select a PC to see watch settings. A PC with no watch folder does not scan until a folder is set.</p>
+<p>Server-managed PCs. Search the list, then select a PC to see watch settings, agent version, loaded policy version, backlog, online/stale state, and policy acknowledgement (version, status, error, time). A PC with no watch folder does not scan until a folder is set.</p>
 <p>PlatformAdmin can save settings, rotate the device key, remove the endpoint, and create a device key with <strong>Enroll endpoint</strong>. Watch settings apply the next time that agent starts.</p>
 <p>Air-gapped PCs are installed from the client and are not enrolled on this page.</p>
 <p>See <a href="enrollment.html">Enrollment and device key</a>.</p>
 <h3>Provision</h3>
-<p>PlatformAdmin only. The page shows the server URL to copy into setup.</p>
+<p>PlatformAdmin only. Create the enrollment token here. Copy <strong>Primary Base URL</strong> from General and type that address with the token during client setup.</p>
 <p><strong>Create enrollment token</strong> shows a one-time <code>dge_</code> token for a server-managed PC. The token stays valid until a PC uses it. Enter the token in the DataGuard window, or pass it to the unattended installer.</p>
 <p><strong>Download policy.json</strong> exports the published policy for an air-gapped PC. Import that file in the client window.</p>
 <h3>Policies</h3>
 <p>Drafts can be edited and deleted. A published policy stays in history. To change it, choose <strong>Edit a copy</strong>, save the draft, then <strong>Publish</strong>. Publishing retires the previous published policy and keeps it for rollback.</p>
-<p>PolicyAdmin and PlatformAdmin can edit and publish. The draft includes rules and <strong>Heartbeat interval (seconds)</strong>. Keywords can be added as a comma-separated line. Each added keyword becomes a Confidential keyword rule. A CSV whose first header is <code>RuleName</code> is imported as rules.</p>
+<p>PolicyAdmin and PlatformAdmin can edit and publish. The draft includes rules, <strong>Heartbeat interval (seconds)</strong>, <strong>Match threshold</strong>, <strong>Default clean classification</strong>, <strong>Alert on classifications</strong>, <strong>Maintenance window</strong>, and <strong>Reconcile minutes</strong>. Keywords can be added as a comma-separated line. Each added keyword becomes a Confidential keyword rule. A CSV whose first header is <code>RuleName</code> is imported as rules.</p>
 <p>Endpoints load a newly published policy the next time the agent starts.</p>
 <h3>Policy lab</h3>
 <p>SecurityAnalyst and higher. Try the published policy against sample text. The lab does not change endpoint tags. Local synthetic values are the default. Choosing an external model without a configured key does not send the sample.</p>
@@ -59,14 +61,18 @@
 <p>Signed agent packages. The page shows whether a trust anchor is configured. PlatformAdmin can save the RSA public key, upload a zip and signature, and change a release state. Endpoints install a release only when the signature matches the pinned public key.</p>
 <h3>Audit log</h3>
 <p>SecurityAnalyst and higher. Operator actions recorded by the server. Sample text and secrets are not stored.</p>
+<h3>General</h3>
+<p>PlatformAdmin only. <strong>Primary Base URL</strong> is the public address endpoints use, such as <code>https://dataguard.example</code>. <strong>Auto Get</strong> copies the address in this browser. Save it before you install a PC.</p>
+<h3>Security</h3>
+<p>Every signed-in role can open this page. <strong>Change Password</strong> asks for Current Password, New Password, and Repeat New Password. <strong>Two Factor Authentication</strong> uses an authenticator app. After it is turned on, sign-in asks for a 6-digit code. Recovery codes are shown once.</p>
 <h3>Users</h3>
 <p>PlatformAdmin only. Create a console account, change a role, and disable or enable an account. A new account must change its temporary password at first sign-in.</p>
 <h3>Health</h3>
-<p>SQLite integrity, journal mode, page count, and product version. Integrity <code>ok</code> means the database check passed. PlatformAdmin can <strong>Back up database</strong>. The backup file is written under the server data directory. See <a href="runbook.html">Runbook</a>.</p>
+<p>Database maintenance board: SQLite integrity, journal mode, page size, free pages, database and WAL file size, product version, backup file list, and last backup time. Integrity <code>ok</code> means the database check passed. PlatformAdmin can <strong>Back up database</strong>, set <strong>Record retention</strong> days and <strong>Purge old records</strong>, <strong>Compact database</strong> (WAL checkpoint and VACUUM), and <strong>Clear classification records</strong> after typing <code>CLEAR</code> (removes operational history but keeps users, endpoints, policies, settings, and current file records). Restoring a backup still replaces the live database while the container is stopped. See <a href="runbook.html">Runbook</a>.</p>
 <h2>Certificate</h2>
 <p>There is no certificate page. Install a CA certificate by replacing the two PEM files. See <a href="certificates.html">Certificates</a>.</p>
 <h2>Roles on these pages</h2>
-<p>Viewer can read fleet health, files, deletions, alerts, scans, policies, versions, queue, releases, and health. SecurityAnalyst can also investigate records, close alerts, run the policy lab, and read the audit log. PolicyAdmin can also publish policies. PlatformAdmin can also manage endpoints, enrollment, users, backups, and signed updates. If a page is missing from the navigation, the signed-in role cannot open it.</p>
+<p>Viewer can read fleet health, files, deletions, alerts, scans, policies, versions, queue, releases, security, and health. SecurityAnalyst can also investigate records, close alerts, run the policy lab, and read the audit log. PolicyAdmin can also publish policies. PlatformAdmin can also change General settings, manage endpoints, enrollment, users, backups, and signed updates. If a page is missing from the navigation, the signed-in role cannot open it.</p>
       <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
     </main>
   </div>

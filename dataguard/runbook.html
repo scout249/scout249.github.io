@@ -9,7 +9,7 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html" aria-current="page">Runbook</a></nav>
@@ -22,11 +22,8 @@
 <h2>First start</h2>
 <ol>
 <li>Start the container with a volume mounted at <code>/data</code>.</li>
-<li>Read the bootstrap password if you did not set <code>DATAGUARD_ADMIN_PASSWORD</code>:</li>
-</ol>
-<pre><code>docker exec &lt;container&gt; cat /data/bootstrap-admin.secret</code></pre>
-<ol>
-<li>Sign in, change the password, and delete that file.</li>
+<li>Open the console and create the first admin account. Choose the username and password on that screen.</li>
+<li>Set <strong>Primary Base URL</strong> on General to the address endpoints will call.</li>
 <li>Create a one-time enrollment token on the Provision page. A server-managed PC uses that token during setup. The server returns the device key to the client once. The console cannot show that key later.</li>
 </ol>
 <p>The Endpoints page can also create a device key for a hostname. That key is shown once. The client setup path is the one that stores the key with DPAPI.</p>
@@ -49,8 +46,12 @@
 <li>Pilot rollout uses the release&#x27;s rollout limit (5, then 20, then 75). Pause or withdraw stops further installs.</li>
 <li>Native signed-update install is not included in this client.</li>
 </ol>
+<h2>Console lists and retention</h2>
+<p>Files, alerts, classification events, deletions, scan history, and the audit log are searchable, date-filterable, and pageable on the server (<code>q</code>, <code>from</code>, <code>to</code>, <code>page</code>, <code>pageSize</code>, and facet query parameters). CSV export from the console uses the same filters and is capped at 10,000 matching rows.</p>
+<p>On Health, PlatformAdmin can set <strong>Record retention</strong> days (<code>PUT /api/v1/system/retention</code>). Zero keeps scan events, deletions, alerts, bursts, scan runs, update reports, and audit events forever. A positive value lets <code>POST /api/v1/system/retention/purge</code> delete older rows. Users, endpoints, policies, settings, and current file records stay. <strong>Compact database</strong> runs WAL checkpoint and VACUUM. <strong>Clear classification records</strong> (<code>POST /api/v1/system/clear-classification</code> with <code>confirm: CLEAR</code>) wipes operational history only.</p>
+<p>Full-scan completion is reported when the endpoint posts <code>filesQueued</code> (or <code>error</code>) on <code>POST /api/v1/scan/ack</code>. The console shows pickup time, completion time, file count, or failure.</p>
 <h2>Backup</h2>
-<p>PlatformAdmin can use <strong>Back up database</strong> on Health, or <code>POST /api/v1/system/backup</code>. The file is written under <code>/data/backups/</code> using SQLite&#x27;s online backup API. Restoring a backup replaces <code>/data/dlp.db</code> while the container is stopped. Copying the database while the container is writing can tear the file; use that backup action.</p>
+<p>PlatformAdmin can use <strong>Back up database</strong> on Health, or <code>POST /api/v1/system/backup</code>. The file is written under <code>/data/backups/</code> using SQLite&#x27;s online backup API. Existing backup files are listed on Health. Restoring a backup replaces <code>/data/dlp.db</code> while the container is stopped. Copying the database while the container is writing can tear the file; use that backup action.</p>
 <h2>What this product does not do</h2>
 <ul>
 <li>ADS tags can be edited by a sufficiently privileged user and disappear when a file leaves NTFS.</li>

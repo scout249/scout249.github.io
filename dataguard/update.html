@@ -9,13 +9,13 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html" aria-current="page">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>How to update</h1>
-<p>These steps update DataGuard. The current product version on <code>main</code> is 2.4.0. Keep the server data volume and the client folder <code>C:\ProgramData\DataGuard</code> so the database, certificates, and enrolled PCs stay in place.</p>
+<p>These steps update DataGuard. This branch is DataGuard 2.6.0. Keep the server data volume and the client folder <code>C:\ProgramData\DataGuard</code> so the database, certificates, and enrolled PCs stay in place.</p>
 <p>A push to <code>main</code> publishes a new Docker image and <code>DataGuardSetup-&lt;version&gt;.exe</code>. Wait until those artifacts exist for the version you are installing.</p>
 <h2>Docker Compose</h2>
 <p>From the directory that holds <code>docker-compose.yml</code>, back up first. PlatformAdmin can use <strong>Back up database</strong> on Health, or <code>POST /api/v1/system/backup</code>. The backup file is written under <code>/data/backups/</code>.</p>

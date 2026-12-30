@@ -9,14 +9,14 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html" aria-current="page">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>DataGuard documentation</h1>
 <p>DataGuard classifies files and records the result. It does not stop copies, uploads, or transfers.</p>
-<p>These guides match DataGuard 2.4.0. The same text is in the repository <code>docs/</code> folder when this site is unavailable.</p>
+<p>These guides match DataGuard 2.6.0. The same text is in the repository <code>docs/</code> folder when this site is unavailable.</p>
 <h2>Guides</h2>
 <ul>
 <li><a href="install.html">How to install</a> — Docker Compose, Docker, a source checkout, and the Windows client</li>
@@ -33,9 +33,9 @@
 <h2>Short start</h2>
 <ol>
 <li>Start the server with <a href="install.html">How to install</a>.</li>
-<li>Sign in to the console and change the bootstrap password.</li>
+<li>Open the console and create the first admin account.</li>
 <li>Download <code>DataGuardSetup-&lt;version&gt;.exe</code> from the GitHub Release and check it against the SHA-256 file.</li>
-<li>Run the installer as Administrator. The default folder is <code>C:\ProgramData\DataGuard</code>. Open DataGuard, choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>, and finish setup. A Server-managed PC needs the server URL and a one-time enrollment token from the Provision page.</li>
+<li>Run the installer as Administrator. The default folder is <code>C:\ProgramData\DataGuard</code>. Open DataGuard, choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>, and finish setup. A Server-managed PC needs the Primary Base URL from General and a one-time enrollment token from the Provision page.</li>
 <li>Add watch folders in the client. The agent does not scan until a folder is set.</li>
 <li>The background process is the scheduled task <code>DataGuard Agent</code>.</li>
 </ol>

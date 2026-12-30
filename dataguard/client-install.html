@@ -9,16 +9,16 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html" aria-current="page">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Client install</h1>
-<p>DataGuard 2.4.0 installs with the NSIS package <code>DataGuardSetup.exe</code>. The installer copies the native client into <code>C:\ProgramData\DataGuard</code>. Setup itself happens in the DataGuard window, or with an unattended command.</p>
+<p>DataGuard 2.6.0 installs with the NSIS package <code>DataGuardSetup.exe</code>. The installer copies the native client into <code>C:\ProgramData\DataGuard</code>. Setup itself happens in the DataGuard window, or with an unattended command.</p>
 <h2>Download</h2>
 <p>A push to <code>main</code> publishes <code>DataGuardSetup-&lt;version&gt;.exe</code> and <code>DataGuardSetup-&lt;version&gt;.exe.sha256</code> on the GitHub Release for that product version. Download both files. Check the installer:</p>
-<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.4.0.exe -Algorithm SHA256</code></pre>
+<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.6.0.exe -Algorithm SHA256</code></pre>
 <p>Compare the hash with the SHA-256 file.</p>
 <h2>Default install path</h2>
 <p>The installer default is <code>C:\ProgramData\DataGuard</code>. NSIS sets that folder, and when <code>PROGRAMDATA</code> is set it uses <code>%PROGRAMDATA%\DataGuard</code>. On a normal Windows PC that is <code>C:\ProgramData\DataGuard</code>.</p>
@@ -30,7 +30,7 @@
 <li>Run <code>DataGuardSetup.exe</code> as Administrator. The installer copies <code>DataGuard.exe</code>, unpacks Python, and installs PSWriteOffice.</li>
 <li>Open DataGuard from the Start menu or the desktop shortcut.</li>
 <li>Choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>.</li>
-<li>For Server-managed mode, enter the server URL and the enrollment token from the Provision page. The URL starts with <code>https://</code>, or with <code>http://</code> only for a lab server.</li>
+<li>For Server-managed mode, enter the Primary Base URL from General and the enrollment token from the Provision page. The URL starts with <code>https://</code>, or with <code>http://</code> only for a lab server.</li>
 <li>If Windows does not already trust the server certificate, the client shows the SHA-256 fingerprint. Compare it with the fingerprint on the server, then confirm.</li>
 <li>Finish setup. Setup starts the agent and, when <strong>Start agent with Windows</strong> is on, registers the scheduled task <code>DataGuard Agent</code>. Until a watch folder is added, the agent does not scan.</li>
 <li>Open <strong>Watch folders</strong> and add the folders to classify. Restart the agent after saving folders.</li>

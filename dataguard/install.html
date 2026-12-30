@@ -9,22 +9,20 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html" aria-current="page">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>How to install</h1>
-<p>DataGuard 2.4.0 has two parts: DataGuard Server, and the Windows client on each PC.</p>
+<p>DataGuard 2.6.0 has two parts: DataGuard Server, and the Windows client on each PC.</p>
 <h2>Docker Compose</h2>
 <p>On the server host, from a checkout of this repository:</p>
 <pre><code>docker compose up -d</code></pre>
-<p>Compose starts <code>scout249/dataguard:2.4.0</code>, publishes host port 443 to container port 8443, and keeps state in the <code>dataguard-data</code> volume mounted at <code>/data</code>.</p>
+<p>Compose starts <code>scout249/dataguard:2.6.0</code>, publishes host port 443 to container port 8443, and keeps state in the <code>dataguard-data</code> volume mounted at <code>/data</code>.</p>
 <p>To build the image from the checkout:</p>
 <pre><code>docker compose up --build -d</code></pre>
-<p>If <code>DATAGUARD_ADMIN_PASSWORD</code> was omitted, read the bootstrap password:</p>
-<pre><code>docker compose exec dataguard cat /data/bootstrap-admin.secret</code></pre>
-<p>Open <code>https://&lt;server-name&gt;/</code>, sign in, and change the password. Delete <code>bootstrap-admin.secret</code> after that.</p>
+<p>Open <code>https://&lt;server-name&gt;/</code> and create the first admin account. The username and password are chosen on that first screen. The server does not write a bootstrap password file.</p>
 <p>On first HTTPS start the server writes a self-signed certificate for <code>localhost</code> and <code>127.0.0.1</code> when <code>/data/tls/cert.pem</code> and <code>/data/tls/key.pem</code> are missing. Replace it before PCs leave the lab. See <a href="certificates.html">Certificates</a>.</p>
 <h3>Changing the host port</h3>
 <p>Edit the <code>ports</code> line in <code>docker-compose.yml</code>. The left side is the host port. The container still listens on 8443.</p>
@@ -32,11 +30,11 @@
   - &quot;8443:8443&quot;</code></pre>
 <p>Then run <code>docker compose up -d</code> again.</p>
 <h2>Docker</h2>
-<pre><code>docker run -d --restart unless-stopped --name dataguard -p 443:8443 -v dataguard-data:/data -e DATAGUARD_TLS_HOSTS=localhost scout249/dataguard:2.4.0</code></pre>
+<pre><code>docker run -d --restart unless-stopped --name dataguard -p 443:8443 -v dataguard-data:/data -e DATAGUARD_TLS_HOSTS=localhost scout249/dataguard:2.6.0</code></pre>
 <p>DataGuard Server is then on <code>https://localhost/</code>.</p>
 <p>Use a host name that matches the certificate. Set <code>DATAGUARD_TLS_HOSTS</code> to that name before the first start, or install a CA certificate as described in <a href="certificates.html">Certificates</a>.</p>
 <p>To use another host port or a local folder for <code>/data</code>:</p>
-<pre><code>docker run -d --restart unless-stopped --name dataguard -p &lt;YOUR_PORT&gt;:8443 -v &lt;YOUR_DIR&gt;:/data -e DATAGUARD_TLS_HOSTS=&lt;YOUR_HOST&gt; scout249/dataguard:2.4.0</code></pre>
+<pre><code>docker run -d --restart unless-stopped --name dataguard -p &lt;YOUR_PORT&gt;:8443 -v &lt;YOUR_DIR&gt;:/data -e DATAGUARD_TLS_HOSTS=&lt;YOUR_HOST&gt; scout249/dataguard:2.6.0</code></pre>
 <p>The <code>/data</code> volume must stay on a local disk. SQLite needs working file locks. A network share is a poor place for that database.</p>
 <h2>Source checkout</h2>
 <p>Use this only for a local check on the same machine. <code>DATAGUARD_DEV_HTTP=1</code> is refused unless the bind address is loopback.</p>
@@ -45,21 +43,19 @@ $env:DATAGUARD_DEV_HTTP = &quot;1&quot;
 $env:DATAGUARD_BIND = &quot;127.0.0.1&quot;
 $env:DATAGUARD_PORT = &quot;8443&quot;
 $env:DATAGUARD_DATA_DIR = &quot;C:\dataguard\data&quot;
-$env:DATAGUARD_ADMIN_USER = &quot;admin&quot;
-$env:DATAGUARD_ADMIN_PASSWORD = &quot;choose-a-long-password&quot;
 python -m dataguard_server</code></pre>
-<p>Then open <code>http://127.0.0.1:8443/</code>. Passwords must be at least 12 characters.</p>
+<p>Then open <code>http://127.0.0.1:8443/</code> and create the first admin account. Passwords must be at least 12 characters.</p>
 <p>Use HTTPS for any server that endpoints reach across a network.</p>
 <h2>Windows client</h2>
-<p>Download <code>DataGuardSetup-2.4.0.exe</code> and <code>DataGuardSetup-2.4.0.exe.sha256</code> from the GitHub Release. Check the installer:</p>
-<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.4.0.exe -Algorithm SHA256</code></pre>
+<p>Download <code>DataGuardSetup-2.6.0.exe</code> and <code>DataGuardSetup-2.6.0.exe.sha256</code> from the GitHub Release. Check the installer:</p>
+<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.6.0.exe -Algorithm SHA256</code></pre>
 <p>Compare the hash with the SHA-256 file.</p>
 <ol>
 <li>Sign in to Windows as the user who will run the agent.</li>
 <li>Run <code>DataGuardSetup.exe</code> as Administrator. The default folder is <code>C:\ProgramData\DataGuard</code>. The installer copies <code>DataGuard.exe</code>, unpacks Python, and installs PSWriteOffice.</li>
 <li>Open DataGuard from the Start menu or the desktop shortcut.</li>
 <li>Choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>.</li>
-<li>For Server-managed, enter the server URL and a one-time enrollment token from the Provision page.</li>
+<li>For Server-managed, enter the Primary Base URL from General and a one-time enrollment token from the Provision page.</li>
 <li>If Windows does not already trust the server certificate, compare the SHA-256 fingerprint, then confirm.</li>
 <li>Finish setup. Setup starts the agent and registers the scheduled task <code>DataGuard Agent</code>.</li>
 <li>Open <strong>Watch folders</strong> and add the folders to classify. Restart the agent after saving folders. Until a folder is set, the agent does not scan.</li>
@@ -79,7 +75,7 @@ python -m dataguard_server</code></pre>
 <ol>
 <li>Confirm Health shows SQLite integrity <code>ok</code>.</li>
 <li>Review the Baseline policy on Policies.</li>
-<li>Create a one-time enrollment token on Provision for each Server-managed PC.</li>
+<li>Set <strong>Primary Base URL</strong> on General, then create a one-time enrollment token on Provision for each Server-managed PC.</li>
 <li>Install each PC, then add watch folders.</li>
 </ol>
 <h2>Reverse proxy</h2>

@@ -9,7 +9,7 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.4.0</p>
+    <p>Documentation for 2.6.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html" aria-current="page">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
@@ -17,8 +17,8 @@
       <h1>Enrollment and device key</h1>
 <p>A Server-managed PC enrolls once and then calls the server with a device key. An Air-gapped PC is not enrolled.</p>
 <h2>One-time enrollment token</h2>
-<p>A PlatformAdmin opens <strong>Provision</strong> and chooses <strong>Create enrollment token</strong>. The console shows a token that starts with <code>dge_</code>, and the server URL to copy. Copy the token then. The console does not show it again.</p>
-<p>The server stores only a SHA-256 hash of the token. The token works once. After a PC enrolls with it, a second PC cannot use the same token. The token stays usable until a PC consumes it. Create a token when you are ready to install that PC. The Provision page shows the server URL to copy into setup.</p>
+<p>A PlatformAdmin sets <strong>Primary Base URL</strong> on <strong>General</strong>, then opens <strong>Provision</strong> and chooses <strong>Create enrollment token</strong>. The console shows a token that starts with <code>dge_</code>. Copy the token then. The console does not show it again. Copy the Primary Base URL from General.</p>
+<p>The server stores only a SHA-256 hash of the token. The token works once. After a PC enrolls with it, a second PC cannot use the same token. The token stays usable until a PC consumes it. Create a token when you are ready to install that PC. Type the Primary Base URL from General into setup with that token.</p>
 <p>A published policy must exist before a token can be created. First start publishes the Baseline policy.</p>
 <p>Enrollment attempts are rate-limited per caller address.</p>
 <h2>What setup does with the token</h2>
