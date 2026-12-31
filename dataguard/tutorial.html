@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First-run tutorial · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.7.0</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html" aria-current="page">First-run tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>First-run tutorial</h1>
+<p>These pictures show the DataGuard 2.7.0 server console on first start. The Windows client window is not shown here. Install that client with <a href="client-install.html">Client install</a>.</p>
+<p>Start the server with <a href="install.html">How to install</a>, then open the console.</p>
+<h2>1. Create the first admin account</h2>
+<p>When the server has no console account, the first screen is <strong>Create your admin account</strong>. Choose the username and a password of at least 12 characters, repeat the password, and choose <strong>Create</strong>. The server does not print a bootstrap password.</p>
+<p><img src="images/tutorial/01-create-admin.png" alt="Create your admin account on the first console visit"></p>
+<blockquote><p><strong>Note:</strong> Choose the password on this screen. Do not put a password in tickets, screenshots, or this documentation.</p></blockquote>
+<h2>2. Confirm Overview</h2>
+<p>After the account is created, the console opens <strong>Overview</strong>. Fleet counts start at zero until a PC enrolls. The subtitle shows the published policy version and the server version.</p>
+<p><img src="images/tutorial/02-overview.png" alt="Overview after the first admin account is created"></p>
+<h2>3. Sign in on later visits</h2>
+<p>Sign out from the account menu when you need to leave the console. The next visit shows <strong>Sign in</strong>. Enter the console username and password.</p>
+<p><img src="images/tutorial/03-sign-in.png" alt="Sign in to the audit console"></p>
+<h2>4. Save Primary Base URL</h2>
+<p>Open <strong>General</strong>. Set <strong>Primary Base URL</strong> to the HTTPS address endpoints will call, such as <code>https://dataguard.example</code>. <strong>Auto Get</strong> copies the address in this browser. Choose <strong>Save</strong>.</p>
+<p><img src="images/tutorial/04-general.png" alt="General page with Primary Base URL"></p>
+<blockquote><p><strong>Note:</strong> Use HTTPS for any server that endpoints reach across a network. Replace the self-signed certificate before PCs leave the lab. See <a href="certificates.html">Certificates</a>.</p></blockquote>
+<h2>5. Create an enrollment token</h2>
+<p>Open <strong>Provision</strong>. Choose <strong>Create enrollment token</strong> for each Server-managed PC. Copy the token then. The console shows it once.</p>
+<p><img src="images/tutorial/05-provision.png" alt="Provision page before an enrollment token is created"></p>
+<blockquote><p><strong>Note:</strong> This picture does not show a token. Do not paste a token into documentation or a screenshot.</p></blockquote>
+<h2>6. Confirm Health</h2>
+<p>Open <strong>Health</strong>. <strong>SQLite integrity: ok</strong> means the database check passed. The same card shows the product version.</p>
+<p><img src="images/tutorial/06-health.png" alt="Health page showing SQLite integrity ok and product version 2.7.0"></p>
+<h2>Next</h2>
+<p>Install each PC with <a href="client-install.html">Client install</a>. A Server-managed PC needs the Primary Base URL and a one-time enrollment token. Add watch folders after setup. Until a folder is set, the agent does not scan.</p>
+<p>Console page help is in <a href="console.html">Server console</a>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>

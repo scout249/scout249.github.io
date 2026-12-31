@@ -12,7 +12,7 @@
     <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html" aria-current="page">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html">First-run tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html" aria-current="page">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Administrator guide</h1>
 <p>This guide is for the person who runs DataGuard Server and the audit console. The product version on this documentation set is 2.7.0.</p>
@@ -42,6 +42,8 @@ python -m dataguard_server</code></pre>
 <p>Passwords must be at least 12 characters.</p>
 <h2>First sign-in</h2>
 <p>The first visit to the console asks you to create the admin account. Enter a username, a password of at least 12 characters, and the same password again. That account is PlatformAdmin. The server does not write a bootstrap password to a file or to the container log.</p>
+<p><img src="images/tutorial/01-create-admin.png" alt="Create your admin account on the first console visit"></p>
+<p>The <a href="tutorial.html">first-run tutorial</a> shows Overview, Sign in, General, Provision, and Health.</p>
 <p>A published Baseline policy is created on first start, so enrollment can begin after the account is created.</p>
 <p><code>DATAGUARD_ADMIN_PASSWORD</code> is optional. If it is set and the database has no users, the server creates that account for an unattended start. Leave it unset for a normal install.</p>
 <h2>After sign-in</h2>
