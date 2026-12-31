@@ -12,13 +12,15 @@
     <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html" aria-current="page">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html">First-run tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html" aria-current="page">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Server console</h1>
 <p>The audit console is the dashboard served by DataGuard Server. Sign in with a console user. The header shows the account menu and the color theme. The theme button offers System, Light, and Dark. The choice is remembered in the browser. Navigation hides pages the signed-in role cannot open.</p>
 <p>The pages below are the help for this console. The same notes are in <code>docs/console.md</code> in the repository.</p>
 <h2>First setup</h2>
 <p>When the server has no console account, the first screen asks for a username, a password, and a repeated password. Create that account. The password is at least 12 characters. The server does not print a bootstrap password.</p>
+<p><img src="images/tutorial/01-create-admin.png" alt="Create your admin account on the first console visit"></p>
+<p>See the <a href="tutorial.html">first-run tutorial</a> for the screens that follow first setup.</p>
 <h2>Sign in</h2>
 <p>Enter the user name and password. After too many failed attempts from the same caller address, sign-in is refused for a short time. If Two Factor Authentication is on, enter the authenticator code or a recovery code. An account created by PlatformAdmin must choose a new password of at least 12 characters before any other page opens.</p>
 <p>Sessions last 8 hours. Open the account menu to open Security or sign out.</p>

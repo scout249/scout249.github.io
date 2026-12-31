@@ -149,6 +149,24 @@ th, td {
 
 th { background: #f6f8fa; }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 4px solid var(--brand);
+  color: var(--ink);
+}
+
+blockquote p { margin: 0.4em 0; }
+
 .offline {
   margin-top: 2.5em;
   color: var(--muted);
