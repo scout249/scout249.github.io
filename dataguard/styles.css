@@ -14,6 +14,7 @@
 html {
   background: var(--wash);
   max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -23,6 +24,7 @@ body {
   background: var(--wash);
   font: 16px/1.55 "Segoe UI", "Helvetica Neue", sans-serif;
   overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 a { color: var(--link); }
@@ -63,13 +65,21 @@ nav {
   gap: 4px;
   min-width: 0;
   max-width: 100%;
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  pointer-events: auto;
 }
 
 nav a {
+  display: block;
   color: var(--ink);
   text-decoration: none;
   padding: 8px 10px;
   border-radius: 6px;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 nav a[aria-current="page"],
@@ -80,10 +90,18 @@ nav a:hover {
 main {
   min-width: 0;
   max-width: 100%;
+  overflow-x: hidden;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 8px 28px 28px;
+}
+
+main p,
+main li,
+main figure {
+  min-width: 0;
+  max-width: 100%;
 }
 
 h1, h2, h3 { line-height: 1.25; }
@@ -151,7 +169,10 @@ th { background: #f6f8fa; }
 
 img {
   display: block;
+  box-sizing: border-box;
+  width: auto;
   max-width: 100%;
+  max-inline-size: 100%;
   height: auto;
   margin: 1em 0;
   border: 1px solid var(--line);
@@ -174,6 +195,15 @@ blockquote p { margin: 0.4em 0; }
   padding-top: 1em;
 }
 
+@media (min-width: 801px) {
+  nav {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+  }
+}
+
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -184,5 +214,6 @@ blockquote p { margin: 0.4em 0; }
       max(16px, env(safe-area-inset-left, 0px));
   }
   nav { flex-direction: row; flex-wrap: wrap; }
+  nav a { display: inline-block; }
   main { padding: 4px 16px 20px; }
 }
