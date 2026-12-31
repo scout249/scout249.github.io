@@ -2,32 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Administrator guide · DataGuard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.6.0</p>
+    <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html" aria-current="page">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Administrator guide</h1>
-<p>This guide is for the person who runs DataGuard Server and the audit console. The product version on this documentation set is 2.6.0.</p>
+<p>This guide is for the person who runs DataGuard Server and the audit console. The product version on this documentation set is 2.7.0.</p>
 <h2>What you run</h2>
 <ul>
 <li><strong>DataGuard Server</strong> is one process or one container. It serves the dashboard, the authenticated API, and Presidio. Presidio has no public port of its own. State is SQLite. In the container the database is <code>/data/dlp.db</code>. Signed update packages live under <code>/data/updates/</code>.</li>
-<li><strong>DataGuard client</strong> is a native Windows application on each PC. <strong>Server-managed</strong> mode sends extracted text to the server. <strong>Air-gapped</strong> mode classifies on the PC with a local worker and no listening port. PowerShell remains for the PSWriteOffice reader. The default install folder is <code>C:\ProgramData\DataGuard</code>. The background agent is the scheduled task <code>DataGuard Agent</code>.</li>
+<li><strong>DataGuard client</strong> is a native Windows application on each PC. <strong>Server-managed</strong> mode sends extracted text to the server. <strong>Air-gapped</strong> mode classifies on the PC inside <code>DataGuard.exe</code> with the bundled Python runtime and no listening port. Office and PDF text is read inside <code>DataGuard.exe</code>, which loads OfficeIMO from the install folder. The queue uses Windows SQLite inside <code>DataGuard.exe</code>. The default install folder is <code>C:\ProgramData\DataGuard</code>. The background agent is the scheduled task <code>DataGuard Agent</code>. Task Manager shows <code>DataGuard.exe</code>.</li>
 </ul>
 <p>Office and PDF text is extracted on the endpoint. The server classifies the extracted text and does not store that text.</p>
+<p>The extracted-text limit is 200,000 characters (<code>maxExtractChars</code>). That limit counts extracted text, not the file size on disk. If the extracted text is longer, DataGuard keeps the first 200,000 characters, marks the scan Partial, and classifies the file Unknown.</p>
 <h2>Start with Docker</h2>
 <p>On the server host:</p>
 <pre><code>docker compose up -d</code></pre>
 <p>Compose publishes host port 443 to container port 8443. The image listens on 8443. On first HTTPS start the server creates a self-signed certificate for <code>localhost</code> and <code>127.0.0.1</code> when <code>/data/tls/cert.pem</code> and <code>/data/tls/key.pem</code> are missing.</p>
 <p>Open the console at <code>https://&lt;server-name&gt;/</code> after the certificate name matches that host. For a first look on the same machine, the generated certificate is for localhost.</p>
-<p>Pushes to <code>main</code> publish <code>scout249/dataguard</code> with the product version tag. The Compose file on this release pins <code>scout249/dataguard:2.6.0</code>.</p>
+<p>Pushes to <code>main</code> publish <code>scout249/dataguard</code> with the product version tag. The Compose file on this release pins <code>scout249/dataguard:2.7.0</code>.</p>
 <p>Docker, a published image, and a source checkout are in <a href="install.html">How to install</a>.</p>
 <h2>Start from a source checkout</h2>
 <p>Use this only for a local check. <code>DATAGUARD_DEV_HTTP=1</code> is refused unless the bind address is loopback.</p>
@@ -62,7 +63,7 @@ python -m dataguard_server</code></pre>
 </ul>
 <p>PlatformAdmin creates console users on the Users page. A new account must change its password at first sign-in.</p>
 <h2>Environment</h2>
-<table><tr><th>Variable</th><th>Purpose</th></tr><tr><td><code>DATAGUARD_DATA_DIR</code></td><td>Data directory. Container default is <code>/data</code>.</td></tr><tr><td><code>DATAGUARD_BIND</code></td><td>Listen address. Default is <code>0.0.0.0</code>, or <code>127.0.0.1</code> when development HTTP is on.</td></tr><tr><td><code>DATAGUARD_PORT</code></td><td>Listen port. Default <code>8443</code>.</td></tr><tr><td><code>DATAGUARD_ADMIN_USER</code></td><td>Unattended first user. Used only with <code>DATAGUARD_ADMIN_PASSWORD</code>. Default <code>admin</code>.</td></tr><tr><td><code>DATAGUARD_ADMIN_PASSWORD</code></td><td>Optional unattended first password. If omitted, the console asks for the first account.</td></tr><tr><td><code>DATAGUARD_TLS_HOSTS</code></td><td>Extra names for the self-signed certificate. Default <code>localhost</code>.</td></tr><tr><td><code>DATAGUARD_DEV_HTTP</code></td><td><code>1</code> serves plain HTTP on loopback only.</td></tr><tr><td><code>DATAGUARD_LAB_HTTP</code></td><td><code>1</code> serves plain HTTP for a closed lab.</td></tr><tr><td><code>DATAGUARD_TRUSTED_PROXIES</code></td><td>Proxies allowed to set <code>X-Forwarded-Proto</code>. See <a href="network.html">Lab HTTP and proxies</a>.</td></tr><tr><td><code>DATAGUARD_NER_MODEL</code></td><td>Analyzer model. Default <code>spacy/en_core_web_sm</code>.</td></tr></table>
+<div class="table-wrap"><table><tr><th>Variable</th><th>Purpose</th></tr><tr><td><code>DATAGUARD_DATA_DIR</code></td><td>Data directory. Container default is <code>/data</code>.</td></tr><tr><td><code>DATAGUARD_BIND</code></td><td>Listen address. Default is <code>0.0.0.0</code>, or <code>127.0.0.1</code> when development HTTP is on.</td></tr><tr><td><code>DATAGUARD_PORT</code></td><td>Listen port. Default <code>8443</code>.</td></tr><tr><td><code>DATAGUARD_ADMIN_USER</code></td><td>Unattended first user. Used only with <code>DATAGUARD_ADMIN_PASSWORD</code>. Default <code>admin</code>.</td></tr><tr><td><code>DATAGUARD_ADMIN_PASSWORD</code></td><td>Optional unattended first password. If omitted, the console asks for the first account.</td></tr><tr><td><code>DATAGUARD_TLS_HOSTS</code></td><td>Extra names for the self-signed certificate. Default <code>localhost</code>.</td></tr><tr><td><code>DATAGUARD_DEV_HTTP</code></td><td><code>1</code> serves plain HTTP on loopback only.</td></tr><tr><td><code>DATAGUARD_LAB_HTTP</code></td><td><code>1</code> serves plain HTTP for a closed lab.</td></tr><tr><td><code>DATAGUARD_TRUSTED_PROXIES</code></td><td>Proxies allowed to set <code>X-Forwarded-Proto</code>. See <a href="network.html">Lab HTTP and proxies</a>.</td></tr><tr><td><code>DATAGUARD_NER_MODEL</code></td><td>Analyzer model. Default <code>spacy/en_core_web_sm</code>.</td></tr></table></div>
 <p><code>GET /healthz</code> returns <code>{&quot;status&quot;:&quot;ok&quot;,&quot;enforcement&quot;:&quot;audit-only&quot;}</code> and does not require sign-in.</p>
 <h2>Where to go next</h2>
 <ul>

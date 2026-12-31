@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Runbook · DataGuard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.6.0</p>
+    <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html" aria-current="page">Runbook</a></nav>
@@ -32,7 +32,7 @@
 <p>For an unattended install, run the same installer as Administrator:</p>
 <pre><code>.\DataGuardSetup.exe /S /MODE=server /URL=https://dataguard.example /TOKEN=dge_enrollment_token</code></pre>
 <p>Add <code>/FINGERPRINT=</code> with the server SHA-256 fingerprint when Windows does not already trust the certificate. Use <code>/MODE=airgap</code> for an air-gapped PC. The command does not take a watch folder.</p>
-<p>If the certificate is self-signed, compare the SHA-256 fingerprint shown by the client with the fingerprint on the server before confirming. Leave TLS validation on. Office and PDF files are read by PSWriteOffice through <code>Read-OfficeText.ps1</code>. Text, CSV, Markdown, and log files are read directly. An air-gapped policy update is one <code>policy.json</code> imported in the client window.</p>
+<p>If the certificate is self-signed, compare the SHA-256 fingerprint shown by the client with the fingerprint on the server before confirming. Leave TLS validation on. Office and PDF files are read inside <code>DataGuard.exe</code>, which loads OfficeIMO from the install folder. Background work stays in <code>DataGuard.exe</code>. The queue uses Windows SQLite in that process. Air-gapped classification loads the bundled Python runtime inside <code>DataGuard.exe</code>. Text, CSV, Markdown, and log files are read directly. The extracted-text limit is 200,000 characters (<code>maxExtractChars</code>). That limit counts extracted text, not the file size on disk. If the extracted text is longer, DataGuard keeps the first 200,000 characters, marks the scan Partial, and classifies the file Unknown. An air-gapped policy update is one <code>policy.json</code> imported in the client window.</p>
 <h2>Policy changes</h2>
 <p>Drafts and the Policy Evaluation Lab do not change endpoint tags. Publish is limited to PolicyAdmin and PlatformAdmin. Publishing retires the previous published policy and keeps it for rollback. A running agent loads the published policy the next time it starts. A partial scan keeps the last known classification on the file and reports Unknown for the failed attempt.</p>
 <p>The published policy field <code>heartbeatSeconds</code> is the server-managed heartbeat interval. The default is 10 seconds. Server-managed agents download that value with the assigned policy. An air-gapped PC uses 10 seconds unless its local <code>policy.json</code> sets <code>heartbeatSeconds</code>. A running agent reads the interval at start. Publish a new policy and restart the agent to apply a change.</p>
@@ -59,6 +59,7 @@
 <li>GLiNER weights are not in the default image.</li>
 <li>No production load test has been run. Size the host before production.</li>
 <li>OCR is off. An Office or PDF file that yields no text is a failed extraction, and the classification is Unknown.</li>
+<li>The extracted-text limit is 200,000 characters. A longer result is kept as the first 200,000 characters, marked Partial, and classified Unknown. That limit is separate from the file-size limit.</li>
 </ul>
       <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
     </main>

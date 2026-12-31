@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lab HTTP and proxies · DataGuard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.6.0</p>
+    <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html" aria-current="page">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
@@ -30,7 +30,7 @@
 <li>That proxy sent <code>X-Forwarded-Proto: https</code>.</li>
 </ul>
 <p>Then the dashboard session cookie is marked <code>Secure</code>. A direct caller cannot make the request HTTPS by sending the header.</p>
-<table><tr><th><code>DATAGUARD_TRUSTED_PROXIES</code></th><th>Effect</th></tr><tr><td>Unset, empty, <code>none</code>, <code>off</code>, or <code>0</code></td><td>Ignore <code>X-Forwarded-Proto</code>.</td></tr><tr><td><code>local</code></td><td>Trust loopback, private, and other non-global peer addresses.</td></tr><tr><td><code>all</code></td><td>Trust every peer. Use only on an isolated network.</td></tr><tr><td>IP addresses or CIDR ranges, separated by commas</td><td>Trust only those proxies.</td></tr></table>
+<div class="table-wrap"><table><tr><th><code>DATAGUARD_TRUSTED_PROXIES</code></th><th>Effect</th></tr><tr><td>Unset, empty, <code>none</code>, <code>off</code>, or <code>0</code></td><td>Ignore <code>X-Forwarded-Proto</code>.</td></tr><tr><td><code>local</code></td><td>Trust loopback, private, and other non-global peer addresses.</td></tr><tr><td><code>all</code></td><td>Trust every peer. Use only on an isolated network.</td></tr><tr><td>IP addresses or CIDR ranges, separated by commas</td><td>Trust only those proxies.</td></tr></table></div>
 <p>An invalid address stops the server at start.</p>
 <h2>Cloudflare Tunnel</h2>
 <p>Point the tunnel at the container. Cloudflare terminates the visitor TLS session, and <code>cloudflared</code> connects to DataGuard. Set <code>DATAGUARD_TRUSTED_PROXIES</code> so only that connector can declare the original scheme.</p>
