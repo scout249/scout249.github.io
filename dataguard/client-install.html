@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Client install · DataGuard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="index.html">DataGuard</a>
-    <p>Documentation for 2.6.0</p>
+    <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
     <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html" aria-current="page">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Client install</h1>
-<p>DataGuard 2.6.0 installs with the NSIS package <code>DataGuardSetup.exe</code>. The installer copies the native client into <code>C:\ProgramData\DataGuard</code>. Setup itself happens in the DataGuard window, or with an unattended command.</p>
+<p>DataGuard 2.7.0 installs with the NSIS package <code>DataGuardSetup.exe</code>. The installer copies the native client into <code>C:\ProgramData\DataGuard</code>. Setup itself happens in the DataGuard window, or with an unattended command.</p>
 <h2>Download</h2>
 <p>A push to <code>main</code> publishes <code>DataGuardSetup-&lt;version&gt;.exe</code> and <code>DataGuardSetup-&lt;version&gt;.exe.sha256</code> on the GitHub Release for that product version. Download both files. Check the installer:</p>
-<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.6.0.exe -Algorithm SHA256</code></pre>
+<pre><code>Get-FileHash -LiteralPath .\DataGuardSetup-2.7.0.exe -Algorithm SHA256</code></pre>
 <p>Compare the hash with the SHA-256 file.</p>
 <h2>Default install path</h2>
 <p>The installer default is <code>C:\ProgramData\DataGuard</code>. NSIS sets that folder, and when <code>PROGRAMDATA</code> is set it uses <code>%PROGRAMDATA%\DataGuard</code>. On a normal Windows PC that is <code>C:\ProgramData\DataGuard</code>.</p>
@@ -27,7 +27,7 @@
 <h2>Interactive setup</h2>
 <ol>
 <li>Sign in to Windows as the user who will run the agent. The device key is stored with DPAPI for that user, and the logon task runs as that user.</li>
-<li>Run <code>DataGuardSetup.exe</code> as Administrator. The installer copies <code>DataGuard.exe</code>, unpacks Python, and installs PSWriteOffice.</li>
+<li>Run <code>DataGuardSetup.exe</code> as Administrator. The installer copies <code>DataGuard.exe</code> and the OfficeIMO reader into the install folder. The bundled Python runtime stays packed until Air-gapped setup.</li>
 <li>Open DataGuard from the Start menu or the desktop shortcut.</li>
 <li>Choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>.</li>
 <li>For Server-managed mode, enter the Primary Base URL from General and the enrollment token from the Provision page. The URL starts with <code>https://</code>, or with <code>http://</code> only for a lab server.</li>
@@ -35,7 +35,7 @@
 <li>Finish setup. Setup starts the agent and, when <strong>Start agent with Windows</strong> is on, registers the scheduled task <code>DataGuard Agent</code>. Until a watch folder is added, the agent does not scan.</li>
 <li>Open <strong>Watch folders</strong> and add the folders to classify. Restart the agent after saving folders.</li>
 </ol>
-<p>The running agent is <code>DataGuard.exe --agent</code>. It has no listening port.</p>
+<p>The running agent is <code>DataGuard.exe --agent</code>. It has no listening port. Task Manager shows <code>DataGuard.exe</code> for background work. The agent opens the queue with the Windows SQLite library inside that process. A Server-managed PC does not unpack Python. An Air-gapped PC unpacks the bundled Python 3.12 runtime and loads <code>python312.dll</code> inside <code>DataGuard.exe</code>. Classification then runs in that same process. Setup for Air-gapped mode starts <code>python.exe</code> only while it installs the analyzer packages. After setup, the background agent does not start <code>python.exe</code> or <code>pythonw.exe</code>.</p>
 <h2>Scheduled task</h2>
 <p>The background agent is a Windows scheduled task named <code>DataGuard Agent</code>. The device key is stored with DPAPI for the installing user, and the task runs at that user&#x27;s logon.</p>
 <p>Setup creates the task with:</p>
@@ -62,7 +62,7 @@
 <p>Use <strong>Enrollment</strong> in the client to repair the server URL or enroll again. Use <strong>Connection</strong> to see whether the client reached the server over HTTP or HTTPS. On HTTPS the page reports TLS 1.2, TLS 1.3, or TLS 1.3 with post-quantum key exchange when Windows can detect the group. If that detection is unavailable, the page says so.</p>
 <h2>Air-gapped PC</h2>
 <p>The DataGuard window labels this mode <strong>Air-gapped</strong>. The saved <code>DeploymentMode</code> is <code>SelfContained</code>. Unattended setup accepts <code>/MODE=airgap</code>.</p>
-<p>Air-gapped setup uses the policy packed into that installer build and does not contact a server. Classification runs in a local worker process.</p>
+<p>Air-gapped setup uses the policy packed into that installer build and does not contact a server. Classification runs inside <code>DataGuard.exe</code>, which loads the bundled Python runtime and the local analyzer.</p>
 <p>To change the policy later, download <code>policy.json</code> from Provision and import that one file in the client. Restart the agent after the import.</p>
 <p>An Air-gapped PC is not enrolled. It does not send a heartbeat, classification events, or deletion events to a server. Removals are still written to the local agent log.</p>
 <h2>File watching and deletion monitoring</h2>
@@ -88,7 +88,7 @@
 <li>Read recent findings</li>
 </ul>
 <p>Saved folder changes apply after the agent restarts.</p>
-<p>Text, CSV, Markdown, and log files are read directly. Office and PDF files are read with PSWriteOffice through <code>Read-OfficeText.ps1</code>. A file that yields no text is a failed extraction and is classified Unknown.</p>
+<p>Text, CSV, Markdown, and log files are read directly. Office and PDF files are read inside <code>DataGuard.exe</code>, which loads <code>DataGuard.OfficeReader.dll</code> and the OfficeIMO libraries from the install folder. The agent loads that reader once and reuses it. A file that yields no text is a failed extraction and is classified Unknown. The extracted-text limit is 200,000 characters (<code>maxExtractChars</code>). That limit counts extracted text, not the file size on disk. If the extracted text is longer, DataGuard keeps the first 200,000 characters, marks the scan Partial, and classifies the file Unknown. Windows 10 and Windows 11 already include .NET Framework 4.8. The installer does not add a machine-wide PowerShell module and does not require .NET 10.</p>
 <h2>Source checkout</h2>
 <p>After a native build:</p>
 <pre><code>C:\dataguard\native\dist\DataGuard.exe --run-once --root C:\dataguard\data-agent</code></pre>
