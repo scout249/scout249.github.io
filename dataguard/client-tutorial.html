@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First-run client tutorial · DataGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">DataGuard</a>
+    <p>Documentation for 2.7.0</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html">First-run tutorial</a><a href="client-tutorial.html" aria-current="page">First-run client tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <main>
+      <h1>First-run client tutorial</h1>
+<p>These pictures show the DataGuard 2.7.0 Windows client on first run. The server console is not shown here. See the <a href="tutorial.html">first-run tutorial</a> for those console screens. Start the server first if this PC will be Server-managed.</p>
+<p>Install the client with <a href="client-install.html">Client install</a>, then open DataGuard.</p>
+<h2>1. Open DataGuard</h2>
+<p>After install, open DataGuard. The first window is <strong>Set up this PC</strong>. Watch folders are added after setup. Until a folder is set, the agent does not scan.</p>
+<p><img src="images/client-tutorial/01-setup.png" alt="Set up this PC on first launch"></p>
+<h2>2. Choose a mode</h2>
+<p>Choose <strong>Server-managed</strong> or <strong>Air-gapped</strong>. Server-managed sends extracted text to the server. Air-gapped classifies on this PC.</p>
+<p><img src="images/client-tutorial/02-choose-mode.png" alt="Server-managed and Air-gapped mode buttons"></p>
+<h2>3. Enter the server URL</h2>
+<p>A Server-managed PC needs the <strong>Primary Base URL</strong> from General. Then paste the one-time enrollment token from Provision. The URL starts with <code>https://</code>, or with <code>http://</code> only for a lab server.</p>
+<p><img src="images/client-tutorial/03-server-url.png" alt="Server URL field on the setup page"></p>
+<blockquote><p><strong>Note:</strong> This picture does not show a token. Do not paste a token into documentation or a screenshot.</p></blockquote>
+<h2>4. Finish setup</h2>
+<p>Choose <strong>Finish setup</strong>. Setup starts the agent. An Air-gapped PC does not need a server URL or token.</p>
+<p><img src="images/client-tutorial/04-finish-setup.png" alt="Finish setup button"></p>
+<h2>5. Confirm Status</h2>
+<p>After setup, DataGuard opens <strong>Status</strong>. The page shows the hostname, mode, and version. With no watch folder, the card says the agent does not scan.</p>
+<p><img src="images/client-tutorial/05-status.png" alt="Status after setup with no watch folders"></p>
+<h2>6. Open Watch folders</h2>
+<p>Open <strong>Watch folders</strong> in the left nav. Saved changes apply after the agent restarts.</p>
+<p><img src="images/client-tutorial/06-watch-folders.png" alt="Watch folders page with an empty folder list"></p>
+<h2>7. Add a folder and save</h2>
+<p>Choose <strong>Add folder</strong>, or type one folder path per line. Choose <strong>Save</strong>. Restart the agent to apply the folders.</p>
+<p><img src="images/client-tutorial/07-add-folder.png" alt="Save and Add folder on the Watch folders page"></p>
+<h2>8. Confirm the watch folder</h2>
+<p>Return to <strong>Status</strong>. The Watch folders card lists each saved path.</p>
+<p><img src="images/client-tutorial/08-status-watch.png" alt="Status listing the saved watch folder"></p>
+<h2>Next</h2>
+<p>A Server-managed PC reports classifications to the console. An Air-gapped PC keeps the result on the file. Use <strong>Scan now</strong> after the agent has restarted with the watch folders.</p>
+<p>Setup details are in <a href="client-install.html">Client install</a>.</p>
+      <p class="offline">The same guides are in the repository <code>docs/</code> folder when this site is unavailable.</p>
+    </main>
+  </div>
+</body>
+</html>
