@@ -12,7 +12,7 @@
     <p>Documentation for 2.7.0</p>
   </header>
   <div class="layout">
-    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html">First-run tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html" aria-current="page">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
+    <nav aria-label="Documentation"><a href="index.html">Documentation</a><a href="tutorial.html">First-run tutorial</a><a href="client-tutorial.html">First-run client tutorial</a><a href="install.html">How to install</a><a href="update.html">How to update</a><a href="administrator.html">Administrator guide</a><a href="client-install.html" aria-current="page">Client install</a><a href="certificates.html">Certificates</a><a href="network.html">Lab HTTP and proxies</a><a href="enrollment.html">Enrollment and device key</a><a href="heartbeat.html">Heartbeat</a><a href="console.html">Server console</a><a href="runbook.html">Runbook</a></nav>
     <main>
       <h1>Client install</h1>
 <p>DataGuard 2.7.0 installs with the NSIS package <code>DataGuardSetup.exe</code>. The installer copies the native client into <code>C:\ProgramData\DataGuard</code>. Setup itself happens in the DataGuard window, or with an unattended command.</p>
@@ -35,6 +35,7 @@
 <li>Finish setup. Setup starts the agent and, when <strong>Start agent with Windows</strong> is on, registers the scheduled task <code>DataGuard Agent</code>. Until a watch folder is added, the agent does not scan.</li>
 <li>Open <strong>Watch folders</strong> and add the folders to classify. Restart the agent after saving folders.</li>
 </ol>
+<p>The <a href="client-tutorial.html">first-run client tutorial</a> shows those setup screens.</p>
 <p>The running agent is <code>DataGuard.exe --agent</code>. It has no listening port. Task Manager shows <code>DataGuard.exe</code> for background work. The agent opens the queue with the Windows SQLite library inside that process. A Server-managed PC does not unpack Python. An Air-gapped PC unpacks the bundled Python 3.12 runtime and loads <code>python312.dll</code> inside <code>DataGuard.exe</code>. Classification then runs in that same process. Setup for Air-gapped mode starts <code>python.exe</code> only while it installs the analyzer packages. After setup, the background agent does not start <code>python.exe</code> or <code>pythonw.exe</code>.</p>
 <h2>Scheduled task</h2>
 <p>The background agent is a Windows scheduled task named <code>DataGuard Agent</code>. The device key is stored with DPAPI for the installing user, and the task runs at that user&#x27;s logon.</p>
